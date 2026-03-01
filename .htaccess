@@ -4,11 +4,6 @@ Options -Indexes
     RewriteEngine On
     RewriteBase /neub_result/
 
-    # If file exists, serve it directly
-    RewriteCond %{REQUEST_FILENAME} -f [OR]
-    RewriteCond %{REQUEST_FILENAME} -d
-    RewriteRule ^ - [L]
-
-    # Otherwise redirect to public folder
-    RewriteRule ^(.*)$ public/$1 [L]
+    # Only redirect root URL to public/index.php
+    RewriteRule ^$ public/index.php [L]
 </IfModule>
